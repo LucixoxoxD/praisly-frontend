@@ -46,7 +46,7 @@ export default function PrivacyPolicy() {
         <h1 style={{ fontFamily: "'Plus Jakarta Sans', system-ui", fontSize: 32, fontWeight: 800, color: '#0f172a', margin: '0 0 8px' }}>
           Privacy Policy
         </h1>
-        <p style={{ fontSize: 14, color: '#94a3b8', marginBottom: 40 }}>Last updated: May 2026</p>
+        <p style={{ fontSize: 14, color: '#94a3b8', marginBottom: 40 }}>Last updated: December 2026</p>
 
         <p className="legal-p">
           Praisly is a Google review collection tool for Indian local businesses. This page explains what data we collect, how we use it, and how we protect it. We have kept this short and readable on purpose.
@@ -70,7 +70,9 @@ export default function PrivacyPolicy() {
           <li>To send you WhatsApp review requests on your behalf</li>
           <li>To process subscription payments via Razorpay</li>
         </ul>
-        <p className="legal-p">We do not sell your data to anyone. We do not use your data for advertising.</p>
+        <h2 className="legal-h2">Optional WhatsApp offers</h2>
+        <p className="legal-p">If you join a location’s rewards club, Praisly and that business use your name, WhatsApp number and optional birthday (day and month) to send offers through WhatsApp. We record your consent, message status, coupon use and any bill amount the business enters. You can leave feedback without joining. We do not sell your data.</p>
+        <p className="legal-p">Send STOP to the business or use the unsubscribe link in an offer. We retain your opt-out to prevent further messages. For deletion, email support@praisly.in. Unconfirmed signup codes expire after 24 hours.</p>
 
         <h2 className="legal-h2">Third-party services</h2>
         <ul className="legal-ul">
