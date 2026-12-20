@@ -2667,3 +2667,114 @@
 .pw-value-grid h3 { font-size:24px; margin:18px 0 12px; }
 .pw-value-grid p { font-size:16px; line-height:1.75; margin-bottom:20px; color:var(--pw-muted); }
 @media(max-width:600px) { .pw-value-grid { grid-template-columns:1fr; gap:14px; } .pw-value-grid > div { padding:24px; } }
+
+.pw-site .pw-hero-campaign-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #536449;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pw-hero-campaign-link svg { width: 14px; height: 14px; flex: none; }
+.pw-campaigns { padding-bottom: clamp(50px, 7vw, 100px); }
+.pw-campaign-panel {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  background: #e9eddc;
+  border: 1px solid #d8deca;
+  border-radius: 12px;
+  padding: clamp(28px, 5vw, 68px);
+}
+.pw-campaign-copy, .pw-campaign-art { min-width: 0; }
+.pw-campaign-status { color: #4e6048; }
+.pw-campaign-copy h2 { font-size: clamp(38px, 4.4vw, 64px); margin: 18px 0 20px; }
+.pw-campaign-copy > p { color: #505848; font-size: 16px; line-height: 1.7; }
+.pw-campaign-benefits { list-style: none; padding: 0; margin: 24px 0; }
+.pw-campaign-benefits li {
+  display: grid;
+  gap: 5px;
+  border-top: 1px solid #cad1bf;
+  padding: 14px 0;
+}
+.pw-campaign-benefits li:last-child { border-bottom: 1px solid #cad1bf; }
+.pw-campaign-benefits strong { font-size: 17px; }
+.pw-campaign-benefits span { color: #505848; font-size: 15px; line-height: 1.6; }
+.pw-campaign-copy .pw-campaign-note { font-size: 13px; line-height: 1.7; }
+.pw-campaign-art {
+  margin: 0;
+  padding: clamp(16px, 3vw, 32px);
+  background: #f8f6ed;
+  border: 1px solid #cfd6c1;
+  border-radius: 12px;
+  box-shadow: 0 16px 38px #34452a15;
+}
+.pw-campaign-art-title, .pw-campaign-redeem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pw-campaign-art-title { font-weight: 600; color: #34452d; font-size: 15px; margin-bottom: 18px; }
+.pw-campaign-art-title > span:last-child {
+  font-weight: 500;
+  font-size: 12px;
+  background: #e2e9d7;
+  color: #405439;
+  border-radius: 50px;
+  padding: 6px 10px;
+}
+.pw-campaign-message {
+  background: #e3efdb;
+  border-radius: 4px 16px 16px 16px;
+  padding: clamp(16px, 2.2vw, 26px);
+  color: #293a26;
+  line-height: 1.65;
+}
+.pw-campaign-greeting { font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+.pw-campaign-message p { font-size: 15px; }
+.pw-campaign-coupon {
+  margin: 20px 0;
+  border: 1px dashed #8aa07c;
+  border-radius: 8px;
+  background: #fefcf5;
+  padding: 16px;
+  display: grid;
+  gap: 5px;
+}
+.pw-campaign-coupon span, .pw-campaign-message small { font-size: 12px; color: #505848; }
+.pw-campaign-coupon strong {
+  font-family: var(--font-mono);
+  font-size: clamp(15px, 2vw, 23px);
+  letter-spacing: .04em;
+  overflow-wrap: anywhere;
+}
+.pw-campaign-redeem { margin-top: 16px; padding: 16px 0 8px; font-size: 16px; }
+.pw-campaign-redeem > div { display: grid; gap: 3px; flex: 1; }
+.pw-campaign-redeem > div > span { color: #505848; font-size: 12px; }
+.pw-campaign-check {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  background: #dce8d1;
+  color: #3f6332;
+  border-radius: 50%;
+}
+.pw-campaign-art figcaption { font-size: 11px; color: #505848; text-align: center; margin-top: 18px; }
+@media (max-width: 880px) {
+  .pw-campaign-panel { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .pw-campaign-panel { padding: 22px; gap: 24px; }
+  .pw-campaign-art { padding: 16px; }
+  .pw-campaign-redeem { font-size: 14px; gap: 8px; }
+  .pw-campaign-copy .pw-campaign-note { font-size: 14px; }
+}
