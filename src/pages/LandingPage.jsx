@@ -285,6 +285,45 @@ function Showcase() {
   );
 }
 
+function CampaignShowcase() {
+  return (
+    <section className="pw-campaigns pw-wrap" id="campaigns" aria-labelledby="pw-campaigns-title">
+      <div className="pw-campaign-panel" data-reveal>
+        <div className="pw-campaign-copy">
+          <span className="pw-kicker pw-campaign-status">COMING SOON / CUSTOMER CAMPAIGNS</span>
+          <h2 id="pw-campaigns-title">Give customers <em>a reason to come back.</em></h2>
+          <p>Build your own customer list through your existing Praisly QR code. Stay in touch with personalised WhatsApp offers that turn a good visit into another one.</p>
+          <ul className="pw-campaign-benefits">
+            <li><strong>Birthday treats</strong><span>Collect an optional birthday and prepare an offer every year.</span></li>
+            <li><strong>Occasional promotions</strong><span>Schedule a weekend offer, festive special or a limited-time deal.</span></li>
+            <li><strong>Track offer redemptions</strong><span>Give each member a unique coupon, redeem it at checkout and optionally record their bill.</span></li>
+          </ul>
+          <p className="pw-campaign-note">Customers choose to join, independently of leaving a review, and can unsubscribe anytime. Manual sending is planned for the initial rollout. Automatic sending requires a connected WhatsApp Business Platform account and approved templates. Messaging charges may apply.</p>
+        </div>
+        <figure className="pw-campaign-art" aria-label="Example birthday offer and coupon redemption">
+          <div className="pw-campaign-art-title"><span>Bloom Coffee</span><span>Birthday offer</span></div>
+          <div className="pw-campaign-message">
+            <div className="pw-campaign-greeting">Happy birthday, Aanya!</div>
+            <p>A little treat from us. Enjoy a free brownie with any large coffee this week.</p>
+            <div className="pw-campaign-coupon">
+              <span>YOUR UNIQUE CODE</span>
+              <strong>A7B2C9D4E6F1</strong>
+              <span>Valid for 7 days · Single use</span>
+            </div>
+            <small>Reply STOP or use the unsubscribe link to stop offers.</small>
+          </div>
+          <div className="pw-campaign-redeem">
+            <span className="pw-campaign-check" aria-hidden="true">✓</span>
+            <div><strong>Coupon redeemed</strong><span>Bill recorded at checkout</span></div>
+            <strong>₹450</strong>
+          </div>
+          <figcaption>Illustrative message and redemption · Sample data</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
 const questions = marketing.questions;
 
 export default function LandingPage() {
@@ -443,6 +482,14 @@ export default function LandingPage() {
               The details
             </a>
             <a
+              href="#campaigns"
+              aria-current={
+                activeSection === "campaigns" ? "location" : undefined
+              }
+            >
+              Campaigns
+            </a>
+            <a
               href="#pricing"
               aria-current={
                 activeSection === "pricing" ? "location" : undefined
@@ -482,6 +529,7 @@ export default function LandingPage() {
             {[
               ["The experience", "#experience"],
               ["The details", "#features"],
+              ["Campaigns", "#campaigns"],
               ["Pricing", "#pricing"],
               ["Questions", "#questions"],
             ].map(([label, href]) => (
@@ -537,6 +585,9 @@ export default function LandingPage() {
                 Collect Google reviews with a simple QR code, help customers find
                 their words, and track feedback in one place. Built for cafés, salons, clinics and other local businesses.
               </p>
+              <a href="#campaigns" className="pw-hero-campaign-link">
+                Coming soon: birthday offers &amp; WhatsApp campaigns <Arrow diagonal />
+              </a>
               <div className="pw-hero-actions">
                 <Link to="/signup" className="pw-button">
                   Start your 7-day free trial{" "}
@@ -730,6 +781,8 @@ export default function LandingPage() {
           </div>
         </section>
 
+        <CampaignShowcase />
+
         <ProductTour />
 
         <section className="pw-pricing" id="pricing">
@@ -874,6 +927,7 @@ export default function LandingPage() {
             <div className="pw-footer-bottom">
               <span>© 2026 PRAISLY · MADE FOR THE LOCAL GOOD.</span>
               <nav aria-label="Footer navigation">
+                <a href="#campaigns">Campaigns</a>
                 <Link to="/privacy">Privacy</Link>
                 <Link to="/terms">Terms</Link>
                 {support && (
