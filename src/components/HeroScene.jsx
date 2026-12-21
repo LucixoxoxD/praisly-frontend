@@ -7,10 +7,10 @@ export default function HeroScene({ qr }) {
     <div
       className="pw-hero-art pw-local-hero"
       role="img"
-      aria-label="Illustration of a café counter with a Praisly QR stand and an editable customer review draft"
+      aria-label="Illustration of a café counter with a Praisly QR stand and an example birthday offer"
     >
       <div className="local-backdrop" />
-      <span className="local-eyebrow">GOOD EXPERIENCES START HERE.</span>
+      <span className="local-eyebrow">FROM FIRST VISIT TO NEXT VISIT.</span>
       <div className="local-shop-depth">
         <svg
           className="local-shop"
@@ -220,7 +220,7 @@ export default function HeroScene({ qr }) {
           <strong>Enjoyed your visit?</strong>
           {qr}
           <span className="local-scan-line" />
-          <small>A few words go a long way.</small>
+          <small>Reviews &amp; rewards.</small>
         </div>
       </div>
       <svg
@@ -246,37 +246,34 @@ export default function HeroScene({ qr }) {
       </svg>
       <div className="local-review">
         <div className="local-review-top">
-          <span className="local-review-avatar">a.</span>
+          <span className="local-review-avatar">b.</span>
           <div>
-            A little help with the words.<small>EXAMPLE CUSTOMER DRAFT</small>
+            Bloom Coffee<small>EXAMPLE WHATSAPP OFFER</small>
           </div>
           <span className="local-edit-icon" aria-hidden="true">
             ↗
           </span>
         </div>
-        <span className="local-review-stars" aria-label="5 out of 5 stars">
-          ★★★★★
-        </span>
+        <span className="local-offer-label">A BIRTHDAY TREAT</span>
         <p>
-          “Great coffee.
+          Happy birthday, Aanya!
           <br />
-          Even better people.”
-          <span className="local-caret" aria-hidden="true" />
+          Enjoy a free brownie.
         </p>
         <div className="local-review-footer">
-          <span>Make it yours.</span>
+          <span>With any large coffee</span>
           <span className="local-draft-chip">
-            Editable draft <span aria-hidden="true">✎</span>
+            7-day offer
           </span>
         </div>
       </div>
       <div className="local-caption">
-        <span className="local-caption-dot" /> From a good visit
+        <span className="local-caption-dot" /> From a first visit
         <br />
-        <em>to a few good words.</em>
+        <em>to your next regular.</em>
       </div>
       <div className="local-scene-footer">
-        <span>YOUR COUNTER. THEIR WORDS.</span>
+        <span>YOUR COUNTER. YOUR CUSTOMERS.</span>
         <span>ILLUSTRATION · SAMPLE DATA</span>
       </div>
     </div>
