@@ -2787,7 +2787,7 @@
   min-width: 0;
   background: #fffcf4;
 }
-.pw-growth-pillars > div:nth-child(2) { background: #e9eddc; border-color: #d0d9c3; }
+.pw-growth-pillars > div:first-child { background: #e9eddc; border-color: #d0d9c3; }
 .pw-growth-pillars > div:last-child { background: #ede9df; }
 .pw-growth-pillars .pw-text-link { margin-top: auto; display: inline-flex; gap: 7px; align-items: center; }
 .pw-growth-pillars .pw-text-link svg { width: 15px; height: 15px; flex: none; }
@@ -2846,3 +2846,13 @@
   .pw-advisor-copy .pw-campaign-note { font-size: 14px; }
   .pw-advisor-metrics > div { padding: 10px; }
 }
+
+/* Customer retention leads the public landing page. */
+.pw-hero h1 { font-size: clamp(56px, 6.1vw, 98px); }
+.pw-hero-copy > p { max-width: 490px; }
+.pw-campaigns { padding-top: clamp(42px, 6vw, 84px); padding-bottom: 0; }
+.pw-growth-pillars { grid-template-columns: 1.2fr 1fr 1fr; }
+.pw-desktop-nav a:first-child { font-weight: 650; }
+@media(max-width: 1100px) { .pw-hero h1 { font-size: 6.15vw; } }
+@media(max-width: 720px) { .pw-growth-pillars { grid-template-columns: 1fr; } }
+@media(max-width: 600px) { .pw-hero h1 { font-size: clamp(38px, 12vw, 64px); } }
