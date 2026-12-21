@@ -67,6 +67,7 @@ export default function PrivacyPolicy() {
           <li>To generate AI-drafted review suggestions for your customers using Google Gemini</li>
           <li>To track your Google review count and rating over time</li>
           <li>To show you analytics on your dashboard (reviews gained, conversion rate, etc.)</li>
+          <li>To prepare weekly business advice from aggregate rating counts and recognised feedback topics. Customer identities and raw comments are excluded from the advisor model input.</li>
           <li>To send you WhatsApp review requests on your behalf</li>
           <li>To process subscription payments via Razorpay</li>
         </ul>
@@ -79,6 +80,7 @@ export default function PrivacyPolicy() {
           <li><strong>Supabase</strong> — database and user authentication. Your password is never stored by us; Supabase handles it securely.</li>
           <li><strong>Google Places API</strong> — to look up and track your Google review count and rating.</li>
           <li><strong>Google Gemini AI</strong> — to generate review draft suggestions. We send your business name, type, and customer feedback tags. No personally identifiable data is shared.</li>
+          <li><strong>Sarvam AI or Groq</strong> - for business advisor suggestions using your general business type and aggregated feedback metrics. The advisor does not transmit customer contact details, review text or private comments.</li>
           <li><strong>Razorpay</strong> — to process subscription payments. See Razorpay's privacy policy for how they handle payment data.</li>
         </ul>
 

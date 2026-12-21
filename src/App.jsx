@@ -10,6 +10,7 @@ import DashboardLayout from './components/DashboardLayout'
 // on slow mobile connections: they get the review page, not the dashboard.
 const CustomerReview  = lazy(() => import('./pages/CustomerReview'))
 const Campaigns       = lazy(() => import('./pages/Campaigns'))
+const Advisor         = lazy(() => import('./pages/Advisor'))
 const Unsubscribe     = lazy(() => import('./pages/Unsubscribe'))
 const LandingPage     = lazy(() => import('./pages/LandingPage'))
 const Login           = lazy(() => import('./pages/Login'))
@@ -126,6 +127,7 @@ export default function App() {
               <Route path="/review/:businessId" element={<CustomerReview />} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
               <Route path="/campaigns" element={<WithLayout><Campaigns /></WithLayout>} />
+              <Route path="/advisor" element={<WithLayout><Advisor /></WithLayout>} />
 
               {/* Protected dashboard pages */}
               <Route path="/dashboard" element={<WithLayout><Dashboard /></WithLayout>} />
