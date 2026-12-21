@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useParams } from 'react-router-dom'
 import api from '../services/api'
+import Rewards from '../components/Rewards'
 
 const BIZ_EMOJI = {
   'healthcare / clinic':    '🏥',
@@ -751,6 +752,8 @@ export default function CustomerReview() {
             </div>
           )}
 
+          {['rate', 'done', 'already_done', 'ai_draft', 'neg_feedback'].includes(screen) &&
+            <Rewards key={businessId} businessId={businessId} />}
         </div>
       </div>
     </>

@@ -11,6 +11,7 @@ const WORKSPACE_NAV = [
   { to: '/reviews',   icon: 'reviews', label: 'Reviews' },
   { to: '/qr',        icon: 'qr', label: 'QR Code' },
   { to: '/send',      icon: 'message', label: 'WhatsApp' },
+  { to: '/campaigns', icon: 'campaigns', label: 'Campaigns' },
 ]
 
 const ACCOUNT_NAV = [
