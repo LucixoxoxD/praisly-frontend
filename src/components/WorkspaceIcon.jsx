@@ -1,4 +1,5 @@
 const paths = {
+  loyalty: <><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M5 12v9h14v-9M12 8v13M12 8C11 1 3 2 6 6q1 2 6 2c1-7 9-6 6-2q-1 2-6 2" /></>,
   customers: <><circle cx="9" cy="7" r="3" /><path d="M2 20v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v2" /></>,
   advisor: <><path d="M3 19h18M5 16l5-6 4 3 6-8M15 5h5v5" /><path d="m4 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1Z" /></>,
   campaigns: <path d="M3 10v4a1 1 0 0 0 1 1h4l12 5V4L8 9H4a1 1 0 0 0-1 1ZM8 9v6m-3 0 2 6h4l-2-5" />,

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import LoyaltyPanel from '../components/LoyaltyPanel'
 import { Link } from 'react-router-dom'
 import api, { authService } from '../services/api'
 import { useToast } from '../components/Toast'
@@ -84,7 +85,8 @@ function VisitForm({ customer, save, busy }) {
     if(!request.current)request.current=crypto.randomUUID()
     save('post','/'+customer.id+'/visits',{request_id:request.current,bill_paise:f.get('amount')===''?null:Math.round(Number(f.get('amount'))*100),receipt:f.get('receipt'),coupon_code:f.get('coupon_code')||null,confirmed:f.has('confirmed')},'Purchase recorded')
   }}>
-    <p>Check in {customer.name} and record the bill. Enter the same receipt if this purchase was already logged; a coupon will attach without counting it twice.</p>
+    <p>Check in {customer.name} and record the bill. Use the original receipt to attach a coupon to a previous purchase without counting it twice.</p>
+    <p>For loyalty members, enter the bill amount. Only the first qualifying receipt each day earns stamps.</p>
     <label>Bill amount (₹, optional)<input type="number" min="0" max="1000000" step="0.01" name="amount" placeholder="e.g. 650" /></label>
     <label>Receipt / visit reference<input name="receipt" required maxLength={80} placeholder="Unique bill or visit number" /></label>
     <label>Coupon code (optional)<input name="coupon_code" pattern="[A-Fa-f0-9]{12}" maxLength={12} placeholder="12-character coupon code" autoComplete="off" /></label>
@@ -96,7 +98,7 @@ function VisitForm({ customer, save, busy }) {
 export default function Customers() {
   const [data,setData]=useState(null), [error,setError]=useState(''), [loading,setLoading]=useState(true)
   const [q,setQ]=useState(''), [segment,setSegment]=useState('all'), [consent,setConsent]=useState('all'), [page,setPage]=useState(1)
-  const [reload,setReload]=useState(0), [id,setId]=useState(null), [detail,setDetail]=useState(null), [detailError,setDetailError]=useState('')
+  const [reload,setReload]=useState(0), [id,setId]=useState(()=>new URLSearchParams(window.location.search).get('customer')||null), [detail,setDetail]=useState(null), [detailError,setDetailError]=useState('')
   const [modal,setModal]=useState(null), [formError,setFormError]=useState(''), [busy,setBusy]=useState(false), [exporting,setExporting]=useState(false)
   const toast=useToast()
   const profileRef=useRef(null)
@@ -164,6 +166,7 @@ export default function Customers() {
     <header className="crm-header">
       <div><h1>Customers</h1><p>Know who comes back, what they spend, and when to reconnect.{location&&<span className="crm-location"> · {location}</span>}</p></div>
       <div className="crm-actions">
+        <Link className="pc-btn pc-secondary" to="/loyalty">Loyalty</Link>
         <button className="pc-btn pc-secondary" onClick={refresh} disabled={loading}>Refresh</button>
         <button className="pc-btn pc-secondary" disabled={!data?.allowed} onClick={()=>open('import')}>Import CSV</button>
         <button className="pc-btn pc-secondary" disabled={!data||exporting} onClick={exportCsv}>{exporting?'Exporting…':'Export CSV'}</button>
@@ -208,6 +211,7 @@ export default function Customers() {
             <div className="crm-metrics"><div><small>Visits</small><strong>{num(customer.visits)}</strong></div><div><small>Recorded spend</small><strong>{money(customer.spending_paise)}</strong></div><div><small>Coupons</small><strong>{num(customer.coupons_redeemed)}</strong></div></div>
             <p>{num(customer.bills_recorded)} recorded bills · spend excludes visits without a bill.</p>
             <div className="crm-actions"><button className="pc-btn" disabled={!data.allowed} onClick={()=>open('visit')}>+ Record visit</button><button className="pc-btn pc-secondary" disabled={!data.allowed} onClick={()=>open('edit')}>Edit profile</button></div>
+            <LoyaltyPanel key={customer.id} customer={customer} allowed={data.allowed} reload={reload} />
             <h2>Activity</h2>
             <div className="crm-timeline">{detail.visits.map(v=><div className="crm-event" key={v.id}><i/><div><strong>{v.source==='coupon'?'Coupon redeemed':'Staff-confirmed visit'}</strong><small>{day(v.visited_at)}{v.receipt?' · '+v.receipt:''}</small></div><strong>{v.bill_paise===null?'—':money(v.bill_paise)}</strong></div>)}
               {!detail.visits.length&&<p>No verified visits yet.</p>}

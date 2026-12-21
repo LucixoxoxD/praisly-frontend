@@ -10,6 +10,8 @@ import DashboardLayout from './components/DashboardLayout'
 // on slow mobile connections: they get the review page, not the dashboard.
 const CustomerReview  = lazy(() => import('./pages/CustomerReview'))
 const Campaigns       = lazy(() => import('./pages/Campaigns'))
+const Loyalty = lazy(() => import('./pages/Loyalty'))
+const LoyaltyPass = lazy(() => import('./pages/LoyaltyPass'))
 const Customers       = lazy(() => import('./pages/Customers'))
 const Advisor         = lazy(() => import('./pages/Advisor'))
 const Unsubscribe     = lazy(() => import('./pages/Unsubscribe'))
@@ -127,6 +129,8 @@ export default function App() {
               {/* Public customer-facing review page — untouched */}
               <Route path="/review/:businessId" element={<CustomerReview />} />
               <Route path="/unsubscribe" element={<Unsubscribe />} />
+              <Route path="/card" element={<LoyaltyPass />} />
+              <Route path="/loyalty" element={<WithLayout><Loyalty /></WithLayout>} />
               <Route path="/customers" element={<WithLayout><Customers /></WithLayout>} />
               <Route path="/campaigns" element={<WithLayout><Campaigns /></WithLayout>} />
               <Route path="/advisor" element={<WithLayout><Advisor /></WithLayout>} />

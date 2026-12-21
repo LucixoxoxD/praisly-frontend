@@ -12,6 +12,7 @@ const WORKSPACE_NAV = [
   { to: '/reviews',   icon: 'reviews', label: 'Reviews' },
   { to: '/qr',        icon: 'qr', label: 'QR Code' },
   { to: '/send',      icon: 'message', label: 'WhatsApp' },
+  { to: '/loyalty', icon: 'loyalty', label: 'Loyalty' },
   { to: '/customers', icon: 'customers', label: 'Customers' },
   { to: '/campaigns', icon: 'campaigns', label: 'Campaigns' },
 ]
@@ -348,7 +349,7 @@ function formatSubtitle(biz) {
 }
 
 // ─── Bottom navigation bar (mobile only) ─────────────────────────────────────
-const BOTTOM_ITEMS = WORKSPACE_NAV.filter(item => !["/advisor", "/send"].includes(item.to)).map(item => ({ ...item, label: item.to === '/dashboard' ? 'Home' : item.label }))
+const BOTTOM_ITEMS = WORKSPACE_NAV.filter(item => !["/advisor", "/send", "/loyalty"].includes(item.to)).map(item => ({ ...item, label: item.to === '/dashboard' ? 'Home' : item.label }))
 
 function BottomNav() {
   const location = useLocation()
@@ -483,7 +484,8 @@ function Sidebar({ onClose, mobileDrawer = false }) {
       display: 'flex',
       flexDirection: 'column',
       height: '100%',
-      minHeight: '100vh',
+      overflowY: 'auto',
+      overscrollBehavior: 'contain',
     }}>
       <style>{LAYOUT_CSS}</style>
 
