@@ -296,6 +296,7 @@ function CampaignShowcase() {
           <ul className="pw-campaign-benefits">
             <li><strong>Build your customer list</strong><span>Customers scan your QR code, enter their first name, optionally share their birthday (day and month), and confirm their WhatsApp number and consent.</span></li>
             <li><strong>Make birthdays memorable</strong><span>Prepare a personalised annual birthday offer to encourage another visit.</span></li>
+            <li><strong>Give regulars a choice</strong><span>Let customers trade stamps for a small perk or save for a bigger reward on their digital loyalty card. Offer double stamps when they come back sooner.</span></li>
             <li><strong>Win back customers who have stopped visiting</strong><span>Use verified visits to plan win-back, first-visit follow-up and VIP offers for opted-in customers.</span></li>
             <li><strong>Measure actual redemptions</strong><span>Record a receipt and redeem a unique coupon at checkout to track redemptions and coupon-linked bills without counting the same receipt twice.</span></li>
           </ul>
