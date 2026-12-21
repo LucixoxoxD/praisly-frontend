@@ -8,6 +8,7 @@ import WorkspaceIcon from './WorkspaceIcon'
 
 const WORKSPACE_NAV = [
   { to: '/dashboard', icon: 'dashboard', label: 'Dashboard' },
+  { to: '/advisor',   icon: 'advisor', label: 'AI Advisor' },
   { to: '/reviews',   icon: 'reviews', label: 'Reviews' },
   { to: '/qr',        icon: 'qr', label: 'QR Code' },
   { to: '/send',      icon: 'message', label: 'WhatsApp' },

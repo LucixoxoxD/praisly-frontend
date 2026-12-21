@@ -1,4 +1,5 @@
 const paths = {
+  advisor: <><path d="M3 19h18M5 16l5-6 4 3 6-8M15 5h5v5" /><path d="m4 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1Z" /></>,
   campaigns: <path d="M3 10v4a1 1 0 0 0 1 1h4l12 5V4L8 9H4a1 1 0 0 0-1 1ZM8 9v6m-3 0 2 6h4l-2-5" />,
   dashboard: <><rect x="3" y="3" width="7" height="8" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="3" y="15" width="7" height="6" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /></>,
   reviews: <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" />,
