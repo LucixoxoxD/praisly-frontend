@@ -290,7 +290,7 @@ function CampaignShowcase() {
     <section className="pw-campaigns pw-wrap" id="campaigns" aria-labelledby="pw-campaigns-title">
       <div className="pw-campaign-panel" data-reveal>
         <div className="pw-campaign-copy">
-          <span className="pw-kicker pw-campaign-status">COMING SOON / CUSTOMER CAMPAIGNS</span>
+          <span className="pw-kicker pw-campaign-status">CUSTOMER MARKETING · COMING SOON</span>
           <h2 id="pw-campaigns-title">Give customers <em>a reason to come back.</em></h2>
           <p>Build your own customer list through your existing Praisly QR code. Stay in touch with personalised WhatsApp offers that turn a good visit into another one.</p>
           <ul className="pw-campaign-benefits">
@@ -318,6 +318,41 @@ function CampaignShowcase() {
             <strong>₹450</strong>
           </div>
           <figcaption>Illustrative message and redemption · Sample data</figcaption>
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+function AdvisorShowcase() {
+  return (
+    <section className="pw-advisor pw-wrap" id="advisor" aria-labelledby="pw-advisor-title">
+      <div className="pw-advisor-panel" data-reveal>
+        <div className="pw-advisor-copy">
+          <span className="pw-kicker pw-campaign-status">AI BUSINESS ADVISOR · COMING SOON</span>
+          <h2 id="pw-advisor-title">Know what to <em>improve next.</em></h2>
+          <p>Turn your customer feedback into a clear weekly business report. Understand what people love, where experiences fall short, and which changes are worth testing.</p>
+          <ul className="pw-campaign-benefits">
+            <li><strong>See your weekly progress</strong><span>Compare feedback volume, ratings and positive feedback with the previous seven days.</span></li>
+            <li><strong>Find recurring themes</strong><span>Spot mentions of service, waiting time, cleanliness, value and quality.</span></li>
+            <li><strong>Get an actionable AI plan</strong><span>Receive practical suggestions linked to your actual feedback metrics, with a way to measure progress.</span></li>
+          </ul>
+          <p className="pw-campaign-note">The advisor uses aggregate feedback metrics. Customer contact details and raw comments stay out of its AI input. Recommendations help inform your decisions.</p>
+        </div>
+        <figure className="pw-advisor-art" aria-label="Illustrative weekly business advisor report">
+          <div className="pw-advisor-art-header"><span>Weekly overview</span><small>Last 7 days</small></div>
+          <div className="pw-advisor-metrics">
+            <div><span>Feedback responses</span><strong>27</strong><small>+7 vs previous week</small></div>
+            <div><span>Average rating</span><strong>4.2 <span>★</span></strong><small>+0.2 vs previous week</small></div>
+          </div>
+          <div className="pw-advisor-theme">
+            <strong>Wait time &amp; speed</strong>
+            <div className="pw-advisor-legend"><span>4–5 stars</span><span>1–3 stars</span></div>
+            <div className="pw-advisor-bar"><span style={{width:"80%"}}></span><b>8</b></div>
+            <div className="pw-advisor-bar pw-advisor-bar-low"><span style={{width:"50%"}}></span><b>5</b></div>
+          </div>
+          <div className="pw-advisor-action"><span>THIS WEEK'S ACTION</span><strong>Time orders during your busiest hour and test one improvement.</strong><p>5 lower-rated responses mentioned wait time and speed.</p><small>Check progress by comparing the feedback mentions next week.</small></div>
+          <figcaption>Illustrative business advisor report · Sample data</figcaption>
         </figure>
       </div>
     </section>
@@ -471,15 +506,7 @@ export default function LandingPage() {
                 activeSection === "experience" ? "location" : undefined
               }
             >
-              The experience
-            </a>
-            <a
-              href="#features"
-              aria-current={
-                activeSection === "features" ? "location" : undefined
-              }
-            >
-              The details
+              Reviews
             </a>
             <a
               href="#campaigns"
@@ -487,7 +514,10 @@ export default function LandingPage() {
                 activeSection === "campaigns" ? "location" : undefined
               }
             >
-              Campaigns
+              Customer marketing
+            </a>
+            <a href="#advisor" aria-current={activeSection === "advisor" ? "location" : undefined}>
+              AI Advisor
             </a>
             <a
               href="#pricing"
@@ -527,9 +557,9 @@ export default function LandingPage() {
             aria-label="Mobile navigation"
           >
             {[
-              ["The experience", "#experience"],
-              ["The details", "#features"],
-              ["Campaigns", "#campaigns"],
+              ["Reviews", "#experience"],
+              ["Customer marketing", "#campaigns"],
+              ["AI Advisor", "#advisor"],
               ["Pricing", "#pricing"],
               ["Questions", "#questions"],
             ].map(([label, href]) => (
@@ -549,8 +579,7 @@ export default function LandingPage() {
         <section className="pw-hero pw-wrap" aria-labelledby="pw-hero-title">
           <div className="pw-hero-top">
             <span className="pw-kicker">
-              <span className="pw-status-dot" /> GOOD BUSINESSES DESERVE TO BE
-              HEARD.
+              <span className="pw-status-dot" /> CUSTOMER GROWTH FOR LOCAL BUSINESSES
             </span>
             <button
               className="pw-motion-toggle"
@@ -565,16 +594,16 @@ export default function LandingPage() {
             <div className="pw-hero-copy">
               <h1 id="pw-hero-title">
                 <span className="pw-title-line">
-                  <span>Good work.</span>
+                  <span>Get found.</span>
                 </span>
                 <span className="pw-title-line">
                   <span>
-                    Great <em>word</em>
+                    Bring <em>them</em>
                   </span>
                 </span>
                 <span className="pw-title-line">
                   <span>
-                    <em>of mouth.</em>
+                    <em>back.</em>
                     <span className="pw-title-dot" aria-hidden="true">
                       ✳
                     </span>
@@ -582,12 +611,12 @@ export default function LandingPage() {
                 </span>
               </h1>
               <p>
-                Collect Google reviews with a simple QR code, help customers find
-                their words, and track feedback in one place. Built for cafés, salons, clinics and other local businesses.
+                Collect Google reviews with a simple QR code and understand customer feedback. Our upcoming customer marketing and AI Business Advisor tools help you encourage repeat visits and make informed decisions.
               </p>
-              <a href="#campaigns" className="pw-hero-campaign-link">
-                Coming soon: birthday offers &amp; WhatsApp campaigns <Arrow diagonal />
-              </a>
+              <div className="pw-hero-product-links">
+                <a href="#campaigns" className="pw-hero-campaign-link">Customer marketing <Arrow diagonal /></a>
+                <a href="#advisor" className="pw-hero-campaign-link">AI Business Advisor <Arrow diagonal /></a>
+              </div>
               <div className="pw-hero-actions">
                 <Link to="/signup" className="pw-button">
                   Start your 7-day free trial{" "}
@@ -638,13 +667,16 @@ export default function LandingPage() {
         </div>
 
         <section className="pw-intro pw-wrap" data-reveal>
-          <span className="pw-kicker">WHY PAY FOR MORE THAN A LINK?</span>
-          <h2>A review link opens Google.<br /><em>Praisly helps with the rest.</em></h2>
-          <div className="pw-value-grid">
-            <div><span className="pw-kicker">THE STARTING POINT</span><h3>A direct Google review link</h3><p>Send customers straight to your Google review page. A good fit if all you need is a link to share.</p></div>
-            <div><span className="pw-kicker">WHAT PRAISLY ADDS</span><h3>A place to collect and learn</h3><p>Give customers help getting started, keep private feedback in one inbox, and see review activity alongside nearby businesses.</p><a className="pw-text-link" href="#demo">Try the sample experience ↓</a></div>
+          <h2>Every visit is a chance<br /><em>to grow your business.</em></h2>
+          <div className="pw-value-grid pw-growth-pillars">
+            <div><span className="pw-kicker">REPUTATION</span><h3>Get discovered</h3><p>Make honest Google reviews easy with QR codes, optional AI drafts and private feedback.</p><a className="pw-text-link" href="#experience">Explore reviews <Arrow diagonal /></a></div>
+            <div><span className="pw-kicker">CUSTOMER MARKETING · COMING SOON</span><h3>Bring customers back</h3><p>Build an opt-in customer list, prepare personalised WhatsApp and birthday offers, and track coupon redemptions.</p><a className="pw-text-link" href="#campaigns">Explore customer marketing <Arrow diagonal /></a></div>
+            <div><span className="pw-kicker">AI BUSINESS ADVISOR · COMING SOON</span><h3>Know what to improve</h3><p>Turn weekly feedback trends into clear recommendations and practical next steps.</p><a className="pw-text-link" href="#advisor">Explore AI Advisor <Arrow diagonal /></a></div>
           </div>
         </section>
+
+        <CampaignShowcase />
+        <AdvisorShowcase />
 
         <Showcase />
         <CustomerFlowDemo />
@@ -781,8 +813,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <CampaignShowcase />
-
         <ProductTour />
 
         <section className="pw-pricing" id="pricing">
@@ -900,7 +930,7 @@ export default function LandingPage() {
           <div className="pw-wrap">
             <div className="pw-footer-top">
               <span className="pw-kicker">
-                HERE'S TO YOUR NEXT GOOD REVIEW.
+                HERE'S TO YOUR NEXT GOOD VISIT.
               </span>
               <a href="#main-content" className="pw-back-top">
                 Back to top ↑
@@ -927,7 +957,8 @@ export default function LandingPage() {
             <div className="pw-footer-bottom">
               <span>© 2026 PRAISLY · MADE FOR THE LOCAL GOOD.</span>
               <nav aria-label="Footer navigation">
-                <a href="#campaigns">Campaigns</a>
+                <a href="#campaigns">Customer marketing</a>
+                <a href="#advisor">AI Advisor</a>
                 <Link to="/privacy">Privacy</Link>
                 <Link to="/terms">Terms</Link>
                 {support && (
