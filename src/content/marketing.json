@@ -1,6 +1,6 @@
 {
-  "title": "Praisly — QR review collection for local businesses",
-  "description": "Collect Google reviews with QR codes, AI-assisted drafts, private feedback and competitor comparisons. Coming soon: WhatsApp campaigns and birthday rewards. Try 7 days free.",
+  "title": "Praisly — Reviews and customer growth for local businesses",
+  "description": "Collect Google reviews and understand feedback with one QR code. Coming soon: customer marketing, WhatsApp birthday offers and AI Business Advisor. Try 7 days free.",
   "monthly": 499,
   "yearly": 4990,
   "extraLocation": 499,
@@ -52,6 +52,10 @@
     [
       "Will WhatsApp offers be sent automatically?",
       "The initial rollout will prepare personalised messages for you to send manually. Automatic delivery requires a connected WhatsApp Business Platform account and approved message templates. Provider messaging charges may apply."
+    ],
+    [
+      "What does AI Business Advisor do?",
+      "Coming soon. AI Business Advisor compares the latest seven days of feedback with the previous seven, highlights recognised feedback topics and generates practical suggestions backed by your aggregate metrics. The AI input excludes customer contact details and raw comments. Recommendations are for the owner to evaluate."
     ],
     [
       "Does Praisly guarantee more reviews or better rankings?",
