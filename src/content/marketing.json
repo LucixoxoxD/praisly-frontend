@@ -1,6 +1,6 @@
 {
   "title": "Praisly - Customer marketing, retention and reviews for local businesses",
-  "description": "Give customers a reason to come back. Upcoming customer marketing: opt-in customer lists, WhatsApp birthday offers and trackable coupons. Collect Google reviews today with one QR code.",
+  "description": "Give customers a reason to come back. Upcoming customer marketing: opt-in customer CRM, WhatsApp birthday and win-back offers, customer segments and trackable coupons. Collect Google reviews today with one QR code.",
   "monthly": 499,
   "yearly": 4990,
   "extraLocation": 499,
@@ -47,11 +47,11 @@
     ],
     [
       "How will Praisly customer campaigns work?",
-      "Campaigns are coming soon. Customers can opt in from your review QR page, confirm their WhatsApp number and optionally add a day and month of birth. Prepare occasional promotions and recurring birthday offers with unique redeemable coupons. Joining is independent of leaving a review, and customers can unsubscribe anytime."
+      "Campaigns are coming soon. Customers can opt in from your review QR page, confirm their WhatsApp number and optionally add a day and month of birth. Prepare targeted promotions, birthday offers, first-visit follow-ups, VIP rewards and win-back rules with unique redeemable coupons. Verified visit and bill records power customer segments. Joining is independent of leaving a review, and customers can unsubscribe anytime."
     ],
     [
       "Will WhatsApp offers be sent automatically?",
-      "The initial rollout will prepare personalised messages for you to send manually. Automatic delivery requires a connected WhatsApp Business Platform account and approved message templates. Provider messaging charges may apply."
+      "The initial rollout will prepare personalised messages and retention-rule queues for you to send manually. Automatic delivery requires a connected WhatsApp Business Platform account and approved message templates. Provider messaging charges may apply."
     ],
     [
       "What does AI Business Advisor do?",

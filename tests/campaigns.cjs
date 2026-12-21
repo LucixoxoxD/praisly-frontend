@@ -13,7 +13,7 @@ const dist=process.env.BUILD_DIR || path.resolve(__dirname,'../dist')
    localStorage.setItem('praisly_token','test')
    localStorage.setItem('praisly_business',JSON.stringify({id:'demo',business_name:'Test Café',onboarding_completed:true}))
   })
-  const info={settings:{enabled:true,phone:'919876543210'},allowed:true,today:'2026-12-20',sender:null,
+  const info={settings:{enabled:true,phone:'919876543210'},allowed:true,today:'2026-12-20',sender:null,audiences:{all:1,birthday:1,winback:1,first_visit:1,vip:1},
    members:[{id:'m',name:'Maya',phone:'919876543211',birthday:'02-29'}],
    campaigns:[{id:'c',kind:'once',offer:'Free coffee',starts_at:'2026-12-20T00:00:00Z',valid_days:7,active:true}],
    offers:[{id:'o',campaign_id:'c',member_id:'m',expires:'2026-12-26',state:'ready'}]}
@@ -39,8 +39,8 @@ const dist=process.env.BUILD_DIR || path.resolve(__dirname,'../dist')
    await page.setViewportSize({width,height:850})
    await page.goto('https://test.invalid/campaigns')
    await button('+ New campaign').click()
-   await button('Birthday offer').click()
-   await page.getByPlaceholder('Free brownie',{exact:false}).fill('Free dessert')
+   await page.getByRole('button',{name:/^Birthday offer/}).click()
+   await page.getByLabel('Offer and conditions').fill('Free dessert')
    await page.waitForSelector('.pc-main')
    assert.ok(await page.locator('.pc-main').evaluate(e=>e.scrollWidth<=e.clientWidth+1),'layout overflow')
    if(process.env.SHOTS)await page.screenshot({path:path.join(process.env.SHOTS,width+'.png')})

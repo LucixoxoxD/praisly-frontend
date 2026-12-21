@@ -56,12 +56,13 @@ const path=require('node:path'), fs=require('node:fs'), assert=require('node:ass
     }
     await page.getByRole('button',{name:'+ Record visit'}).click()
     await page.getByLabel('Bill amount').fill('250.50')
-    await page.getByLabel('Receipt').fill('B3')
+    await page.getByLabel('Receipt / visit reference',{exact:true}).fill('B3')
+    await page.getByLabel('Coupon code (optional)').fill('ABCDEF123456')
     await page.getByLabel('I confirm this customer').check()
     await page.getByRole('button',{name:'Record verified visit',exact:true}).click()
     await page.getByRole('dialog').waitFor({state:'hidden'})
     const visit=requests.find(r=>r.p.endsWith('/visits')).body
-    assert.equal(visit.bill_paise,25050);assert.equal(visit.receipt,'B3');assert.ok(visit.request_id)
+    assert.equal(visit.bill_paise,25050);assert.equal(visit.receipt,'B3');assert.equal(visit.coupon_code,'ABCDEF123456');assert.ok(visit.request_id)
     await page.getByRole('button',{name:'Edit profile'}).click()
     await page.getByLabel('Full name').fill('Aanya S')
     await page.getByRole('button',{name:'Save changes'}).click()
