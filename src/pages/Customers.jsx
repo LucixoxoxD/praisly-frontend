@@ -82,12 +82,13 @@ function VisitForm({ customer, save, busy }) {
     e.preventDefault()
     const f=new FormData(e.currentTarget)
     if(!request.current)request.current=crypto.randomUUID()
-    save('post','/'+customer.id+'/visits',{request_id:request.current,bill_paise:f.get('amount')===''?null:Math.round(Number(f.get('amount'))*100),receipt:f.get('receipt')||null,confirmed:f.has('confirmed')},'Verified visit recorded')
+    save('post','/'+customer.id+'/visits',{request_id:request.current,bill_paise:f.get('amount')===''?null:Math.round(Number(f.get('amount'))*100),receipt:f.get('receipt'),coupon_code:f.get('coupon_code')||null,confirmed:f.has('confirmed')},'Purchase recorded')
   }}>
-    <p>Record a visit for {customer.name}. A redeemed campaign coupon already counts as a visit; do not log the same visit again.</p>
+    <p>Check in {customer.name} and record the bill. Enter the same receipt if this purchase was already logged; a coupon will attach without counting it twice.</p>
     <label>Bill amount (₹, optional)<input type="number" min="0" max="1000000" step="0.01" name="amount" placeholder="e.g. 650" /></label>
-    <label>Receipt / bill reference (optional)<input name="receipt" maxLength={80} placeholder="Unique bill number" /></label>
-    <label className="pc-check"><input name="confirmed" type="checkbox" required/>I confirm this customer actually visited and this visit has not already been recorded.</label>
+    <label>Receipt / visit reference<input name="receipt" required maxLength={80} placeholder="Unique bill or visit number" /></label>
+    <label>Coupon code (optional)<input name="coupon_code" pattern="[A-Fa-f0-9]{12}" maxLength={12} placeholder="12-character coupon code" autoComplete="off" /></label>
+    <label className="pc-check"><input name="confirmed" type="checkbox" required/>I confirm this customer actually visited and this receipt identifies this purchase.</label>
     <button className="pc-btn" disabled={busy}>Record verified visit</button>
   </form>
 }
@@ -163,6 +164,7 @@ export default function Customers() {
     <header className="crm-header">
       <div><h1>Customers</h1><p>Know who comes back, what they spend, and when to reconnect.{location&&<span className="crm-location"> · {location}</span>}</p></div>
       <div className="crm-actions">
+        <button className="pc-btn pc-secondary" onClick={refresh} disabled={loading}>Refresh</button>
         <button className="pc-btn pc-secondary" disabled={!data?.allowed} onClick={()=>open('import')}>Import CSV</button>
         <button className="pc-btn pc-secondary" disabled={!data||exporting} onClick={exportCsv}>{exporting?'Exporting…':'Export CSV'}</button>
         <button className="pc-btn" disabled={!data?.allowed} onClick={()=>open('add')}>+ Add customer</button>
@@ -180,7 +182,7 @@ export default function Customers() {
       <section className="crm-note"><span><strong>Recorded customer spend</strong> {money(summary.spending_paise)} </span><span>Campaign opt-ins sync automatically. <Link to="/campaigns">Manage marketing consent →</Link></span></section>
       <div className={'crm-split'+(id?' crm-selected':'')}>
         <section className="pc-card crm-directory">
-          <div className="pc-line"><h2>Customer directory</h2><p>{num(data.total)} customers{loading?' · Updating…':''}</p></div>
+          <div className="pc-line"><h2>Customer directory</h2>{data.allowed&&consent!=='unsubscribed'&&consent!=='not_subscribed'&&<Link className="pc-link" title="Campaign audience includes all eligible subscribed customers in the selected segment; search filters are not included." to={segment==='birthday_soon'?'/campaigns?create=1&kind=birthday':'/campaigns?create=1&kind=once&audience='+segment}>Create campaign for segment →</Link>}<p>{num(data.total)} customers{loading?' · Updating…':''}</p></div>
           <div className="crm-filters">
             <input aria-label="Search customers" type="search" placeholder="Search name or mobile" value={q} maxLength={80} onChange={e=>{setQ(e.target.value);setPage(1);setId(null)}}/>
             <select aria-label="Customer segment" value={segment} onChange={e=>selectSegment(e.target.value)}>{Object.entries(segments).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select>

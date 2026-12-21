@@ -296,8 +296,8 @@ function CampaignShowcase() {
           <ul className="pw-campaign-benefits">
             <li><strong>Build your customer list</strong><span>Customers scan your QR code, enter their first name, optionally share their birthday (day and month), and confirm their WhatsApp number and consent.</span></li>
             <li><strong>Make birthdays memorable</strong><span>Prepare a personalised annual birthday offer to encourage another visit.</span></li>
-            <li><strong>Bring people in on quieter days</strong><span>Plan a weekend offer, festive special or a limited-time promotion for opted-in customers.</span></li>
-            <li><strong>Measure actual redemptions</strong><span>Give each member a unique coupon, redeem it at checkout and optionally record their bill.</span></li>
+            <li><strong>Win back customers who have stopped visiting</strong><span>Use verified visits to plan win-back, first-visit follow-up and VIP offers for opted-in customers.</span></li>
+            <li><strong>Measure actual redemptions</strong><span>Record a receipt and redeem a unique coupon at checkout to track redemptions and coupon-linked bills without counting the same receipt twice.</span></li>
           </ul>
           <p className="pw-campaign-note">Customers choose to join, independently of leaving a review, and can unsubscribe anytime. Manual sending is planned for the initial rollout. Automatic sending requires a connected WhatsApp Business Platform account and approved templates. Messaging charges may apply.</p>
         </div>

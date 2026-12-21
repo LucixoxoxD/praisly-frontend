@@ -47,3 +47,16 @@
 .pc-join .pc-stack {margin-top:15px}
 @media(max-width:1020px){.pc-grid {grid-template-columns:minmax(0,1fr)}.pc-stats{grid-template-columns:repeat(2,1fr)}.pc-stats div:nth-child(3){border:0}}
 @media(max-width:600px){.pc-card {padding:16px}.pc-stats div {padding:0 11px}.pc-tabs{gap:15px}.pc input:not([type=checkbox]),.pc select,.pc textarea{font-size:16px}.pc-main{padding-bottom:25px}}
+.pc-strategy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.pc-strategy{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:12px;gap:4px;min-height:75px}
+.pc-strategy strong{font-size:13px}.pc-strategy small{font-weight:400;font-size:11px;line-height:1.45}
+.pc-audience{display:flex;align-items:center;gap:12px;padding:12px 15px;background:#e9f0e2;color:#375034;border-radius:12px}
+.pc-audience strong{font-size:25px;font-weight:750}.pc-audience span{font-size:12px;font-weight:650}.pc-audience small{display:block;font-size:11px;font-weight:400}
+.pc-retention-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pc-retention-card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line-2);border-radius:12px;padding:13px;text-decoration:none;color:var(--ink);min-width:0;background:#faf9f2}
+.pc-retention-card:hover{border-color:var(--primary)}.pc-retention-card strong{font-size:14px}.pc-retention-card span{color:#286341;font-size:12px;font-weight:700}
+.pc-campaign-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;background:#f6f4ec;border-radius:10px;padding:10px}
+.pc-campaign-metrics strong,.pc-campaign-metrics small{display:block;overflow-wrap:anywhere}.pc-campaign-metrics strong{font-size:15px}.pc-campaign-metrics small{font-size:10px}
+@media(max-width:650px){.pc-retention-grid{grid-template-columns:1fr}.pc-campaign-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.pc-strategy-grid{grid-template-columns:1fr 1fr}.pc-strategy{padding:9px}.pc-strategy small{font-size:10px}}
+
+#redeem-coupon{scroll-margin-top:75px}
