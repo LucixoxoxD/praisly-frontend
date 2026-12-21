@@ -75,6 +75,9 @@ export default function PrivacyPolicy() {
         <p className="legal-p">If you join a location’s rewards club, Praisly and that business use your name, WhatsApp number and optional birthday (day and month) to send offers through WhatsApp. We record your consent, message status, coupon use and any bill amount the business enters. You can leave feedback without joining. We do not sell your data.</p>
         <p className="legal-p">Send STOP to the business or use the unsubscribe link in an offer. We retain your opt-out to prevent further messages. For deletion, email support@praisly.in. Unconfirmed signup codes expire after 24 hours.</p>
 
+        <h2 className="legal-h2">Customer directory and visit records</h2>
+        <p className="legal-p">Businesses may store customer names, mobile numbers, optional birthday (day and month), confirmed visits, receipt references and bill amounts in their private customer directory. Businesses are responsible for having permission to store contacts and using them appropriately. Confirmed rewards signups and coupon redemptions sync to the directory. Adding or importing contacts does not grant permission to send marketing offers. Authorised businesses may export their location records. Contact the business or support@praisly.in for data access or deletion requests.</p>
+
         <h2 className="legal-h2">Third-party services</h2>
         <ul className="legal-ul">
           <li><strong>Supabase</strong> — database and user authentication. Your password is never stored by us; Supabase handles it securely.</li>
