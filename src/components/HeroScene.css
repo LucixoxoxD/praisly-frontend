@@ -156,6 +156,18 @@
   font-size: 13px;
   letter-spacing: 3px;
 }
+.local-offer-label {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 5px 8px;
+  background: #e6eddc;
+  color: #405c37;
+  border-radius: 4px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.local-review-avatar { background: #dce8d1; color: #3e5836; }
 .local-review > p {
   font: 500 26px/1.16 var(--font-display);
   letter-spacing: -0.045em;

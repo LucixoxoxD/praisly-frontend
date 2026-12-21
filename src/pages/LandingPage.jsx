@@ -291,12 +291,13 @@ function CampaignShowcase() {
       <div className="pw-campaign-panel" data-reveal>
         <div className="pw-campaign-copy">
           <span className="pw-kicker pw-campaign-status">CUSTOMER MARKETING · COMING SOON</span>
-          <h2 id="pw-campaigns-title">Give customers <em>a reason to come back.</em></h2>
-          <p>Build your own customer list through your existing Praisly QR code. Stay in touch with personalised WhatsApp offers that turn a good visit into another one.</p>
+          <h2 id="pw-campaigns-title">Turn a good visit into <em>the next one.</em></h2>
+          <p>Your best customers already know you. Build your own opt-in customer list from the Praisly QR code, give people a reason to return, and see which offers they actually redeem.</p>
           <ul className="pw-campaign-benefits">
-            <li><strong>Birthday treats</strong><span>Collect an optional birthday and prepare an offer every year.</span></li>
-            <li><strong>Occasional promotions</strong><span>Schedule a weekend offer, festive special or a limited-time deal.</span></li>
-            <li><strong>Track offer redemptions</strong><span>Give each member a unique coupon, redeem it at checkout and optionally record their bill.</span></li>
+            <li><strong>Build your customer list</strong><span>Customers scan your QR code, enter their first name, optionally share their birthday (day and month), and confirm their WhatsApp number and consent.</span></li>
+            <li><strong>Make birthdays memorable</strong><span>Prepare a personalised annual birthday offer to encourage another visit.</span></li>
+            <li><strong>Bring people in on quieter days</strong><span>Plan a weekend offer, festive special or a limited-time promotion for opted-in customers.</span></li>
+            <li><strong>Measure actual redemptions</strong><span>Give each member a unique coupon, redeem it at checkout and optionally record their bill.</span></li>
           </ul>
           <p className="pw-campaign-note">Customers choose to join, independently of leaving a review, and can unsubscribe anytime. Manual sending is planned for the initial rollout. Automatic sending requires a connected WhatsApp Business Platform account and approved templates. Messaging charges may apply.</p>
         </div>
@@ -501,20 +502,20 @@ export default function LandingPage() {
           <Brand className="pw-logo" />
           <nav className="pw-desktop-nav" aria-label="Main navigation">
             <a
-              href="#experience"
-              aria-current={
-                activeSection === "experience" ? "location" : undefined
-              }
-            >
-              Reviews
-            </a>
-            <a
               href="#campaigns"
               aria-current={
                 activeSection === "campaigns" ? "location" : undefined
               }
             >
               Customer marketing
+            </a>
+            <a
+              href="#experience"
+              aria-current={
+                activeSection === "experience" ? "location" : undefined
+              }
+            >
+              Reviews
             </a>
             <a href="#advisor" aria-current={activeSection === "advisor" ? "location" : undefined}>
               AI Advisor
@@ -557,8 +558,8 @@ export default function LandingPage() {
             aria-label="Mobile navigation"
           >
             {[
-              ["Reviews", "#experience"],
               ["Customer marketing", "#campaigns"],
+              ["Reviews", "#experience"],
               ["AI Advisor", "#advisor"],
               ["Pricing", "#pricing"],
               ["Questions", "#questions"],
@@ -579,7 +580,7 @@ export default function LandingPage() {
         <section className="pw-hero pw-wrap" aria-labelledby="pw-hero-title">
           <div className="pw-hero-top">
             <span className="pw-kicker">
-              <span className="pw-status-dot" /> CUSTOMER GROWTH FOR LOCAL BUSINESSES
+              <span className="pw-status-dot" /> CUSTOMER RETENTION FOR LOCAL BUSINESSES
             </span>
             <button
               className="pw-motion-toggle"
@@ -594,16 +595,16 @@ export default function LandingPage() {
             <div className="pw-hero-copy">
               <h1 id="pw-hero-title">
                 <span className="pw-title-line">
-                  <span>Get found.</span>
+                  <span>Give customers</span>
                 </span>
                 <span className="pw-title-line">
                   <span>
-                    Bring <em>them</em>
+                    <em>a reason to</em>
                   </span>
                 </span>
                 <span className="pw-title-line">
                   <span>
-                    <em>back.</em>
+                    <em>come back.</em>
                     <span className="pw-title-dot" aria-hidden="true">
                       ✳
                     </span>
@@ -611,11 +612,10 @@ export default function LandingPage() {
                 </span>
               </h1>
               <p>
-                Collect Google reviews with a simple QR code and understand customer feedback. Our upcoming customer marketing and AI Business Advisor tools help you encourage repeat visits and make informed decisions.
+                Turn first-time visitors into regulars. Our upcoming marketing tools let you build an opt-in customer list, prepare personalised WhatsApp and birthday offers, and track coupon redemptions. Collect honest Google reviews with the same QR code.
               </p>
               <div className="pw-hero-product-links">
-                <a href="#campaigns" className="pw-hero-campaign-link">Customer marketing <Arrow diagonal /></a>
-                <a href="#advisor" className="pw-hero-campaign-link">AI Business Advisor <Arrow diagonal /></a>
+                <a href="#campaigns" className="pw-hero-campaign-link">Explore customer marketing — coming soon <Arrow diagonal /></a>
               </div>
               <div className="pw-hero-actions">
                 <Link to="/signup" className="pw-button">
@@ -625,7 +625,7 @@ export default function LandingPage() {
                   </span>
                 </Link>
                 <a href="#demo" className="pw-text-link">
-                  See how it works <span>↓</span>
+                  Try the review demo <span>↓</span>
                 </a>
               </div>
               <span className="pw-hero-footnote">
@@ -666,20 +666,21 @@ export default function LandingPage() {
           </div>
         </div>
 
+        <CampaignShowcase />
+
         <section className="pw-intro pw-wrap" data-reveal>
-          <h2>Every visit is a chance<br /><em>to grow your business.</em></h2>
+          <h2>One QR code.<br /><em>Three ways to grow.</em></h2>
           <div className="pw-value-grid pw-growth-pillars">
-            <div><span className="pw-kicker">REPUTATION</span><h3>Get discovered</h3><p>Make honest Google reviews easy with QR codes, optional AI drafts and private feedback.</p><a className="pw-text-link" href="#experience">Explore reviews <Arrow diagonal /></a></div>
             <div><span className="pw-kicker">CUSTOMER MARKETING · COMING SOON</span><h3>Bring customers back</h3><p>Build an opt-in customer list, prepare personalised WhatsApp and birthday offers, and track coupon redemptions.</p><a className="pw-text-link" href="#campaigns">Explore customer marketing <Arrow diagonal /></a></div>
+            <div><span className="pw-kicker">REPUTATION</span><h3>Get discovered</h3><p>Make honest Google reviews easy with QR codes, optional AI drafts and private feedback.</p><a className="pw-text-link" href="#experience">Explore reviews <Arrow diagonal /></a></div>
             <div><span className="pw-kicker">AI BUSINESS ADVISOR · COMING SOON</span><h3>Know what to improve</h3><p>Turn weekly feedback trends into clear recommendations and practical next steps.</p><a className="pw-text-link" href="#advisor">Explore AI Advisor <Arrow diagonal /></a></div>
           </div>
         </section>
 
-        <CampaignShowcase />
-        <AdvisorShowcase />
-
         <Showcase />
         <CustomerFlowDemo />
+
+        <AdvisorShowcase />
 
         <section className="pw-features pw-wrap" id="features">
           <div className="pw-section-top">
@@ -938,9 +939,9 @@ export default function LandingPage() {
             </div>
             <div className="pw-footer-cta">
               <h2>
-                Give good work
+                Make the next visit
                 <br />
-                <em>a little spotlight.</em>
+                <em>matter.</em>
               </h2>
               <Link
                 to="/signup"
